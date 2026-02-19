@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Auth Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <h1>Secure Auth Demo</h1>
+        <p class="subtitle">Minimal JWT authentication with Node &amp; Vanilla JS</p>
+      </header>
+
+      <main class="card" aria-label="Authentication forms">
+        <div class="tabs">
+          <button id="tab-login" class="tab active" type="button">Login</button>
+          <button id="tab-register" class="tab" type="button">Register</button>
+        </div>
+
+        <section id="login-section" class="form-section active">
+          <h2>Login</h2>
+          <p class="section-hint">Sign in with a username and password that you have already registered.</p>
+          <form id="login-form" novalidate>
+            <div class="field">
+              <label for="login-username">Username</label>
+              <input
+                type="text"
+                id="login-username"
+                name="username"
+                placeholder="Enter your username"
+                autocomplete="username"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+            <button type="submit" class="primary-button">Sign In</button>
+          </form>
+        </section>
+
+        <section id="register-section" class="form-section">
+          <h2>Register</h2>
+          <p class="section-hint">Create a demo account that is stored only in memory on the backend.</p>
+          <form id="register-form" novalidate>
+            <div class="field">
+              <label for="register-username">Username</label>
+              <input
+                type="text"
+                id="register-username"
+                name="username"
+                placeholder="Choose a username"
+                autocomplete="username"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="register-email">Email</label>
+              <input
+                type="email"
+                id="register-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="register-password">Password</label>
+              <input
+                type="password"
+                id="register-password"
+                name="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+            <button type="submit" class="primary-button">Create Account</button>
+          </form>
+        </section>
+
+        <section id="messages" aria-live="polite">
+          <div id="message-box" class="message hidden"></div>
+        </section>
+
+        <section id="token-section" class="token-section hidden">
+          <h3>Your JWT Token</h3>
+          <p class="hint">
+            Copy this token and use it in the <code>Authorization: Bearer &lt;token&gt;</code>
+            header for protected API calls.
+          </p>
+          <pre id="token-output"></pre>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Backend: <code>http://localhost:5000</code></span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
